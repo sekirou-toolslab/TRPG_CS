@@ -10,38 +10,10 @@
   <script type="module" src="./index.js"></script>
 </head>
 <body>
-  <!-- 1. ログイン画面 -->
-  <div id="screen-login" class="hidden">
-    <h2>TRPG キャラクターシート管理</h2>
-    <p>Googleドライブにデータを保存するためログインしてください。</p>
-    <button id="login" type="button">Googleアカウントでログイン</button>
-  </div>
+  <h2>TRPG キャラクターシート管理</h2>
+  <p id="status" role="status"></p>
+  <button id="login" type="button">Googleアカウントでログイン</button>
+  <div id="characters"></div>
 
-  <!-- 2. 一覧画面 -->
-  <div id="screen-list" class="hidden">
-    <h2>キャラクター一覧</h2>
-    <button id="newCreate">＋ 新規作成</button>
-    <button id="reloadList">再読込</button>
-    <p id="status" role="status">読み込み中...</p>
-    <ul id="characters"></ul>
-  </div>
-
-  <!-- 3. 編集・閲覧共通画面 -->
-  <div id="screen-sheet" class="hidden">
-    <div style="margin-bottom: 12px;">
-      <button class="edit-only" onclick="showScreen('list'); loadList();">← 一覧へ戻る</button>
-      <strong id="mode-label">編集モード</strong>
-      <button class="edit-only" onclick="saveCharacter()">保存</button>
-      <button class="edit-only" id="btn-copy-url" onclick="copyViewUrl()">閲覧URLコピー</button>
-    </div>
-    <div class="card">
-      <label>キャラクター名</label>
-      <input type="text" id="input-name" placeholder="名前を入力">
-    </div>
-  </div>
-
-  <script>
-    
-  </script>
 </body>
 </html>
