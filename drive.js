@@ -105,32 +105,33 @@ async function initDriveEnv() {
     const subQ = encodeURIComponent(`'${envIds.folderId}' in parents and trashed=false`);
     const subs = await gFetch(`${DRIVE_API}?q=${subQ}&fields=files(id,name,mimeType)`);
     envIds.jsonFolderId = subs.files.find(f => f.name === 'json')?.id;
-    envIds.sheetId = subs.files.find(f => f.mimeType === 'application/vnd.google-apps.spreadsheet')?.id;
+    envIds.sheetId = subs.files.find(f => f.name === 'CharacterList')?.id;
     return;
   }
   // 新規作成
+  // Main(TRPG_CharacterSheets)フォルダ
   const mainF = await gFetch(DRIVE_API, {
     method: 'POST', 
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ name: 'TRPG_CharacterSheets', mimeType: 'application/vnd.google-apps.folder' })
   });
   envIds.folderId = mainF.id;
-  
+  // JSON用フォルダ
   const jsonF = await gFetch(DRIVE_API, {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ name: 'json', mimeType: 'application/vnd.google-apps.folder', parents: [envIds.folderId] })
   });
   envIds.jsonFolderId = jsonF.id;
-  const ss = await gFetch(SHEETS_API, {
+  // 画像用フォルダ
+  const imageF = await gFetch(DRIVE_API, {
     method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ properties: { title: 'キャラクターデータブック' }, sheets: [{ properties: { title: 'Characters' } }] })
+    body: JSON.stringify({ name: 'images', mimeType: 'application/vnd.google-apps.folder', parents: [envIds.folderId] })
   });
-  envIds.sheetId = ss.spreadsheetId;
-  await gFetch(`${SHEETS_API}/${envIds.sheetId}?addParents=${envIds.folderId}&removeParents=root`, { method: 'PATCH' });
-  const headers = [['ID','識別名','システム','タグ','ステータス','作成日','最終更新日','編集用JSONFileID','公開用JSONFileID','アイコンURL']];
-  await gFetch(`https://googleapis.com{envIds.sheetId}/values/Characters!A1:J1?valueInputOption=USER_ENTERED`, {
-    method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ values: headers })
-  });
+  envIds.imageFolderId = imageF.id;
+
+  // メイン情報JSON
+  const mainJson = await saveJsonFile(null,"CharacterList",{"Characters":[]},false);
+  envIds.mainId = mainJson;
 }
 // #endregion
 
@@ -138,14 +139,14 @@ async function initDriveEnv() {
 async function loadList() {
   const area = document.getElementById('list-area');
   area.textContent = '読み込み中...';
-  const data = await gFetch(`${SHEETS_API}/${envIds.sheetId}/values/Characters!A2:J`);
-  const rows = data.values || [];
+  const data = await gFetch(`${DRIVE_API}/${envIds.mainId}?alt=media`);
+  const rows = data.Characters || [];
   if (rows.length === 0) return area.textContent = 'キャラクターがいません。';
   area.innerHTML = rows.map((r, i) => `
     <div class="card">
-      <strong>${r[1] || '名称未設定'}</strong> (${r[2] || ''})<br><br>
-      <button onclick="openEdit('${r[7]}','${r[8]}',${i + 2})">編集</button>
-      <button onclick="copyViewUrl('${r[8]}')">閲覧URLコピー</button>
+      <strong>${r.Name || '名称未設定'}</strong> (${r.System || ''})<br><br>
+      <button onclick="openEdit('${r.EditId}','${r.ViewId}',${i})">編集</button>
+      <button onclick="copyViewUrl('${r.ViewId}')">閲覧URLコピー</button>
     </div>
   `).join('');
 }
