@@ -1,6 +1,5 @@
 // #region Keys
 /* API利用のための必要なキー類 */
-const {OAuth2} = google.auth;
 const GOOGLE_CLIENT_ID = '807541768190-jpuh2t3oebpg7gfm876ns1oja171b3qr.apps.googleusercontent.com';
 const GOOGLE_API_KEY = 'AIzaSyC7LDeMnEc2IPxs6hznqRFQBWMDE3PxdnE';
 const GAS_VIEW_API_URL = 'https://script.google.com/macros/s/AKfycbywO9biFJVsvZhXXhX9WnOEGG4oDWDA6LZ6UO6Y-r6p4933i_kWrBgMVaksS_urf73d/exec';
