@@ -136,9 +136,10 @@ async function initDriveEnv() {
 // #endregion
 
 // #region List
-async function loadList() {
+export async function loadList() {
   const area = document.getElementById('list-area');
   area.textContent = '読み込み中...';
+  initDriveEnv();
   const data = await gFetch(`${DRIVE_API}/${envIds.mainId}?alt=media`);
   const rows = data.Characters || [];
   if (rows.length === 0) return area.textContent = 'キャラクターがいません。';
@@ -153,7 +154,7 @@ async function loadList() {
 // #endregion
 
 // #region Create
-function startNew() {
+export function startNew() {
   editFileId = null; viewFileId = null; rowIndex = null;
   const now = new Date().toISOString();
   currentData = { Meta: { Id: crypto.randomUUID(), System: 'coc6', CreateAt: now, UpdateAt: now }, Profile: { Name: '', Memos: [] } };
@@ -164,7 +165,7 @@ function startNew() {
 // #endregion
 
 // #region Edit
-async function openEdit(eId, vId, rIdx) {
+export async function openEdit(eId, vId, rIdx) {
   editFileId = eId; viewFileId = vId; rowIndex = rIdx;
   document.getElementById('input-name').value = '読み込み中...';
   showScreen('edit');
@@ -198,7 +199,7 @@ async function saveJsonFile(fileId, fileName, jsonObj, isPublic) {
   return meta.id;
 }
 
-async function saveCharacter() {
+export async function saveCharacter() {
   currentData.Profile.Name = document.getElementById('input-name').value;
   currentData.Meta.UpdateAt = new Date().toISOString();
   const id = currentData.Meta.Id;
@@ -225,7 +226,7 @@ async function saveCharacter() {
 // #endregion
 
 // #region Share
-function copyViewUrl(vId = viewFileId) {
+export function copyViewUrl(vId = viewFileId) {
   if (!vId) return;
   const base = window.location.href.split('?')[0];
   navigator.clipboard.writeText(`${base}?v=${vId}`).then(() => alert('閲覧URLをコピーしました！'));
@@ -233,7 +234,7 @@ function copyViewUrl(vId = viewFileId) {
 // #endregion
 
 // #region View
-async function loadPublicView(vId) {
+export async function loadPublicView(vId) {
   document.getElementById('input-name').value = '読み込み中...';
   try {
     const res = await fetch(`${GAS_VIEW_API_URL}?api=1&v=${encodeURIComponent(vId)}`);

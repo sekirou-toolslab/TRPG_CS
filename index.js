@@ -22,7 +22,6 @@ window.onload = async () => {
       if (res.error) return alert('認証エラー: ' + res.error);
       accessToken = res.access_token;
       showScreen('list');
-      await initDriveEnv();
       await loadList();
     }
   });
