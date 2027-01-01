@@ -9,6 +9,7 @@ const GAS_VIEW_API_URL = 'https://script.google.com/macros/s/AKfycbywO9biFJVsvZh
 const BASE = "https://www.googleapis.com/drive/v3";
 const AUTH_SCOPE = 'https://www.googleapis.com/auth/drive';
 const DRIVE_API = 'https://www.googleapis.com/auth/drive.file';
+const SCOPES = `${DRIVE_API}`;
 // #endregion
 
 // #region main
