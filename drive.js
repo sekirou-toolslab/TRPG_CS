@@ -86,10 +86,16 @@ async function ensureFolder(name, parentId) { return (await findFolder(name, par
 function handleAuthClick() { tokenClient.requestAccessToken({ prompt: 'consent' }); }
 
 async function gFetch(url, options = {}) {
-  const headers = { 'Authorization': 'Bearer ' + accessToken, ...(options.headers || {}) };
-  const res = await fetch(url, { ...options, headers });
-  if (!res.ok) throw new Error('API Error: ' + res.status);
-  return res.json();
+    try{
+        console.log(`access to ${url}`);
+        const headers = { 'Authorization': 'Bearer ' + accessToken, ...(options.headers || {}) };
+        const res = await fetch(url, { ...options, headers });
+        if (!res.ok) throw new Error('API Error: ' + res.status);
+        return res.json();
+    }catch(e){
+        console.log(e.message);
+        return null;
+    }
 }
 // #endregion
 
