@@ -11,9 +11,8 @@ if(viewId)
 {
   location.replace(`./view.html?view=${encodeURIComponent(viewId)}`);
 }else{
-
+  console.log("Ver 0.0.004");
   function setStatus(message) { status.textContent = message; }
-
   async function refresh() {
     loginButton.hidden = isLoggedIn();// logoutButton.hidden = !isLoggedIn();
     //list.replaceChildren();
