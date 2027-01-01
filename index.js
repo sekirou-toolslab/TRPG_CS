@@ -1,11 +1,12 @@
 import "./drive.js"
 const loginButton = document.querySelector("#login");
-const logoutButton = document.querySelector("#logout");
 const status = document.querySelector("#status");
 const list = document.querySelector("#characters");
 const params = new URLSearchParams(location.search);
 const viewId = params.get("v");
 const editId = params.get("e");
+
+function setStatus(message) { status.textContent = message; }
 
 window.onload = async () => {
   if (viewId) {
@@ -19,25 +20,37 @@ window.onload = async () => {
     return;
   }
   showScreen('login');
-  tokenClient = google.accounts.oauth2.initTokenClient({
-    client_id: GOOGLE_CLIENT_ID,
-    scope: AUTH_SCOPE,
-    callback: async (res) => {
-      if (res.error) return alert('認証エラー: ' + res.error);
-      accessToken = res.access_token;
-      showScreen('list');
-      await loadList();
-    }
-  });
 };
+
 loginButton.addEventListener("click", async () => {
     loginButton.disabled = true;
     try { await login(); await refresh(); } catch (error) { setStatus(error.message); }
     finally { loginButton.disabled = false; }
   }
 );
-logoutButton.addEventListener("click", () => { logout(); refresh(); });
 
+async function refresh() {
+    loginButton.hidden = isLoggedIn();// logoutButton.hidden = !isLoggedIn();
+    list.replaceChildren();
+    if (!isLoggedIn()) { setStatus("Googleアカウントでログインしてください"); return; }
+    setStatus("キャラクター一覧を取得しています…");
+    try {
+      await initDriveEnv();
+      await loadList();
+      /*
+      const characters = await getCharacterList();
+      if (!characters.length) { setStatus("キャラクターはまだ登録されていません"); return; }
+      for (const character of characters) {
+        const li = document.createElement("li");
+        const link = document.createElement("a");
+        link.href = `./view.html?view=${encodeURIComponent(character.fileId)}`;
+        link.textContent = character.name;
+        li.append(link); list.append(li);
+      }
+      setStatus(`${characters.length}件のキャラクターが見つかりました`);
+      */
+    } catch (error) { setStatus(error.message); }
+  }
 // #region viewPage
 function showScreen(mode) {
   ['login', 'list', 'sheet'].forEach(id => document.getElementById('screen-' + id).classList.add('hidden'));

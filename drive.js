@@ -95,7 +95,7 @@ async function gFetch(url, options = {}) {
 
 // #region Initial
 // 初回フォルダ＆スプレッドシート検索・自動作成
-async function initDriveEnv() {
+export async function initDriveEnv() {
   const q = encodeURIComponent("name='TRPG_CharacterSheets' and mimeType='application/vnd.google-apps.folder' and trashed=false");
   const search = await gFetch(`${DRIVE_API}?q=${q}&fields=files(id)`);
   if (search.files.length > 0) {
@@ -135,7 +135,7 @@ async function initDriveEnv() {
 
 // #region List
 export async function loadList() {
-  const area = document.getElementById('list-area');
+  const area = document.getElementById('characters');
   area.textContent = '読み込み中...';
   initDriveEnv();
   const data = await gFetch(`${DRIVE_API}/${envIds.mainId}?alt=media`);
