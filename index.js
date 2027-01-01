@@ -1,4 +1,4 @@
-import "./drive"
+import "./drive.js"
 const loginButton = document.querySelector("#login");
 const logoutButton = document.querySelector("#logout");
 const status = document.querySelector("#status");
