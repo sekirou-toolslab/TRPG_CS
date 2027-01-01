@@ -3,27 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>TRPGキャラシ管理テスト ver0.0.2</title>
+  <title>TRPGキャラシ管理テスト ver0.0.4</title>
   <script src="https://google.com" async defer></script>
   <link rel="stylesheet" href="./index.css">
-  <script type="text/javascript" src="https://accounts.google.com/gsi/client"></script>
-  <script type="text/javascript" src="https://apis.google.com/js/api.js"></script>
-  <script type="text/javascript" src="./index.js"></script>
+  <script src="https://accounts.google.com/gsi/client" async defer></script>
+  <script type="module" src="./index.js"></script>
 </head>
 <body>
   <!-- 1. ログイン画面 -->
   <div id="screen-login" class="hidden">
     <h2>TRPG キャラクターシート管理</h2>
     <p>Googleドライブにデータを保存するためログインしてください。</p>
-    <button onclick="handleAuthClick()">Googleアカウントでログイン</button>
+    <button id="login" type="button">Googleアカウントでログイン</button>
   </div>
 
   <!-- 2. 一覧画面 -->
   <div id="screen-list" class="hidden">
     <h2>キャラクター一覧</h2>
-    <button onclick="startNew()">＋ 新規作成</button>
-    <button onclick="loadList()">再読込</button>
-    <div id="list-area" style="margin-top: 16px;">読み込み中...</div>
+    <button id="newCreate">＋ 新規作成</button>
+    <button id="reloadList">再読込</button>
+    <p id="status" role="status">読み込み中...</p>
+    <ul id="characters"></ul>
   </div>
 
   <!-- 3. 編集・閲覧共通画面 -->

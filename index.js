@@ -1,17 +1,21 @@
 import "./drive"
+const loginButton = document.querySelector("#login");
+const logoutButton = document.querySelector("#logout");
+const status = document.querySelector("#status");
+const list = document.querySelector("#characters");
+const params = new URLSearchParams(location.search);
+const viewId = params.get("v");
+const editId = params.get("e");
 
 window.onload = async () => {
-  const params = new URLSearchParams(window.location.search);
-  const vId = params.get('v');
-  const eId = params.get('e');
-  if (vId) {
+  if (viewId) {
     showScreen('view');
-    await loadPublicView(vId);
+    await loadPublicView(viewId);
     return;
   }
-  if (eId) {
+  if (editId) {
     showScreen('edit');
-    await openEdit(eId,eId,eId);
+    await openEdit(editId,editId,editId);
     return;
   }
   showScreen('login');
@@ -26,6 +30,13 @@ window.onload = async () => {
     }
   });
 };
+loginButton.addEventListener("click", async () => {
+    loginButton.disabled = true;
+    try { await login(); await refresh(); } catch (error) { setStatus(error.message); }
+    finally { loginButton.disabled = false; }
+  }
+);
+logoutButton.addEventListener("click", () => { logout(); refresh(); });
 
 // #region viewPage
 function showScreen(mode) {
