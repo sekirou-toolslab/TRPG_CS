@@ -1,6 +1,5 @@
 // #region Keys
 /* API利用のための必要なキー類 */
-const {google} = require('googleapis');
 const {OAuth2} = google.auth;
 const GOOGLE_CLIENT_ID = '807541768190-jpuh2t3oebpg7gfm876ns1oja171b3qr.apps.googleusercontent.com';
 const GOOGLE_API_KEY = 'AIzaSyC7LDeMnEc2IPxs6hznqRFQBWMDE3PxdnE';
