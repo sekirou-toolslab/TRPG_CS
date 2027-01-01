@@ -1,4 +1,4 @@
-import "./drive.js"
+import {isLoggedIn, Login, initDriveEnv, loadList} from "./drive.js"
 const loginButton = document.querySelector("#login");
 const status = document.querySelector("#status");
 const list = document.querySelector("#characters");
@@ -11,20 +11,12 @@ if(viewId)
 {
   location.replace(`./view.html?view=${encodeURIComponent(viewId)}`);
 }else{
-  loginButton.addEventListener("click", async () => {
-      loginButton.disabled = true;
-      try { await Login(); await refresh(); } catch (error) { setStatus(error.message); }
-      finally { loginButton.disabled = false; }
-    }
-  );
-  refresh();
-}
 
-function setStatus(message) { status.textContent = message; }
+  function setStatus(message) { status.textContent = message; }
 
-async function refresh() {
+  async function refresh() {
     loginButton.hidden = isLoggedIn();// logoutButton.hidden = !isLoggedIn();
-    list.replaceChildren();
+    //list.replaceChildren();
     if (!isLoggedIn()) { setStatus("Googleアカウントでログインしてください"); return; }
     setStatus("キャラクター一覧を取得しています…");
     try {
@@ -44,4 +36,15 @@ async function refresh() {
       */
     } catch (error) { setStatus(error.message); }
   }
+
+  loginButton.addEventListener("click", async () => {
+      loginButton.disabled = true;
+      try { await Login(); await refresh(); } catch (error) { setStatus(error.message); }
+      finally { loginButton.disabled = false; }
+    }
+  );
+  refresh();
+}
+
+
   
